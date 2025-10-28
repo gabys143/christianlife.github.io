@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Final — Confrontación, Consagración y Derramamiento</title>
+
+<!-- Fuente Montserrat -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* 🌿 ESTILO LINDO Y CLARO */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #eaf7f3, #d2eaf0);
+  color: #12343b;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.quiz-container {
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #146c72;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: #14444a;
+}
+
+button {
+  background-color: #1e8c83;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #16645e;
+}
+
+.btn-next {
+  float: right;
+}
+
+.option {
+  display: block;
+  background: #f0fbfa;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d0eae8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.option:hover {
+  background-color: #c8eeec;
+}
+
+.correct {
+  color: #1b835a;
+  font-weight: 600;
+}
+
+.incorrect {
+  color: #b32222;
+  font-weight: 600;
+}
+
+.result {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 20px;
+  color: #134b4b;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="quiz-container">
+  <h1>Quiz Final ✨</h1>
+  <p style="text-align:center; margin-top:-5px; color:#146c72;">
+    Confrontación · Consagración · Derramamiento
+  </p>
+  <hr style="margin:15px 0; border: none; border-top: 2px solid #a6d1cd;">
+
+  <div id="quiz"></div>
+  <div id="result" class="result hidden"></div>
+</div>
+
+<script>
+// 🌿 PREGUNTAS DEL EXAMEN FINAL
+const questions = [
+  // CONFRONTACIÓN
+  {
+    question: "¿Cuál es el propósito de la confrontación bíblica?",
+    options: ["Castigar al culpable", "Restaurar con amor y mansedumbre", "Avergonzar en público", "Ignorar el error"],
+    answer: 1
+  },
+  {
+    question: "Jesús confrontó a los fariseos por su:",
+    options: ["Hipocresía y orgullo religioso", "Pobreza", "Falta de oración", "Falta de conocimiento"],
+    answer: 0
+  },
+  {
+    question: "El perdón según la Biblia:",
+    options: ["Es opcional", "Libera tanto al que perdona como al perdonado", "Demuestra debilidad", "No tiene poder"],
+    answer: 1
+  },
+  {
+    question: "La disciplina bíblica tiene como fin:",
+    options: ["Avergonzar", "Corregir y formar el carácter", "Vengarse", "Dividir amistades"],
+    answer: 1
+  },
+  {
+    question: "Una amistad que edifica es aquella que:",
+    options: ["Evita decir la verdad para no herir", "Confronta con amor y busca restaurar", "Ignora los errores del otro", "Critica sin motivo"],
+    answer: 1
+  },
+  {
+    question: "¿Por qué Jesús usaba la verdad para confrontar?",
+    options: ["Para condenar", "Para traer arrepentimiento y cambio", "Para discutir con los líderes", "Para ganar poder"],
+    answer: 1
+  },
+  // CONSAGRACIÓN
+  {
+    question: "Según 1 Corintios 6:19-20, el cuerpo humano es:",
+    options: ["Pecaminoso", "Templo del Espíritu Santo", "Irrelevante", "Solo físico"],
+    answer: 1
+  },
+  {
+    question: "La sexualidad, según el diseño de Dios, es:",
+    options: ["Un regalo divino", "Un error", "Algo sucio", "Solo instinto"],
+    answer: 0
+  },
+  {
+    question: "El problema no es la sexualidad, sino:",
+    options: ["El pecado que la distorsiona", "La falta de información", "El matrimonio", "El cuerpo"],
+    answer: 0
+  },
+  {
+    question: "Sodoma y Gomorra fueron destruidas por:",
+    options: ["Su riqueza", "Su persistente pecado e inmoralidad", "Falta de educación", "Pobreza"],
+    answer: 1
+  },
+  {
+    question: "Una 'gracia corrompida' significa:",
+    options: ["Una gracia que perdona todo sin cambio", "Una gracia poderosa", "Una bendición completa", "Una gracia sincera"],
+    answer: 0
+  },
+  {
+    question: "¿Qué enseña la consagración sobre el cuerpo?",
+    options: ["Debe usarse solo para placer", "Debe honrar a Dios en todo", "Es independiente del alma", "No tiene importancia espiritual"],
+    answer: 1
+  },
+  {
+    question: "El creyente consagrado busca:",
+    options: ["Ser diferente del mundo", "Agradar a todos", "Vivir como los demás", "Imitar costumbres mundanas"],
+    answer: 0
+  },
+  // DERRAMAMIENTO
+  {
+    question: "Ser lleno del Espíritu significa:",
+    options: ["Hablar en lenguas", "Vivir con carácter y fruto del Espíritu", "Hacer milagros", "Tener fama"],
+    answer: 1
+  },
+  {
+    question: "La diferencia entre dones y fruto del Espíritu es:",
+    options: ["Los dones son poder; el fruto es carácter", "No hay diferencia", "Ambos son lo mismo", "Los dones son temporales y el fruto se pierde"],
+    answer: 0
+  },
+  {
+    question: "Sansón representa:",
+    options: ["Carácter sin dones", "Dones sin carácter", "Un ejemplo de humildad", "Un profeta sabio"],
+    answer: 1
+  },
+  {
+    question: "Pentecostés enseña que:",
+    options: ["El Espíritu solo descendió una vez", "El Espíritu sigue derramándose hoy", "Ya no ocurre", "Solo fue para los apóstoles"],
+    answer: 1
+  },
+  {
+    question: "Apostar refleja:",
+    options: ["Confianza en Dios", "Dominio propio", "Codicia y amor al dinero", "Fe verdadera"],
+    answer: 2
+  },
+  {
+    question: "El fruto del Espíritu se nota cuando:",
+    options: ["Actuamos con amor, gozo y dominio propio", "Solo hablamos bonito", "Criticamos menos", "Hacemos milagros"],
+    answer: 0
+  },
+  {
+    question: "José es ejemplo de:",
+    options: ["Carácter firme ante la tentación", "Fracaso espiritual", "Poder sin sabiduría", "Inmadurez"],
+    answer: 0
+  },
+  {
+    question: "El derramamiento del Espíritu depende de:",
+    options: ["Un corazón dispuesto y obediente", "Las emociones", "Rituales vacíos", "El lugar donde ores"],
+    answer: 0
+  },
+  {
+    question: "El Espíritu Santo no solo da poder, sino también:",
+    options: ["Carácter y dirección", "Popularidad", "Posesiones", "Estatus social"],
+    answer: 0
+  },
+  {
+    question: "El verdadero avivamiento comienza cuando:",
+    options: ["El pueblo se humilla y busca a Dios", "Se hacen grandes eventos", "Se dan muchas profecías", "Hay multitudes"],
+    answer: 0
+  }
+];
+
+// 🌿 FUNCIONALIDAD DEL QUIZ
+let currentQuestion = 0;
+let score = 0;
+const quizDiv = document.getElementById("quiz");
+const resultDiv = document.getElementById("result");
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  quizDiv.innerHTML = `
+    <h2>${currentQuestion + 1}. ${q.question}</h2>
+    ${q.options
+      .map((opt, i) => 
+        `<div class='option' onclick='selectAnswer(${i})'>${opt}</div>`
+      ).join('')}
+  `;
+}
+
+function selectAnswer(i) {
+  const q = questions[currentQuestion];
+  const options = document.querySelectorAll(".option");
+  options.forEach(opt => opt.style.pointerEvents = "none");
+
+  if (i === q.answer) {
+    options[i].classList.add("correct");
+    score++;
+  } else {
+    options[i].classList.add("incorrect");
+    options[q.answer].classList.add("correct");
+  }
+
+  // Botón siguiente
+  const nextBtn = document.createElement("button");
+  nextBtn.textContent = currentQuestion === questions.length - 1 ? "Ver resultado" : "Siguiente →";
+  nextBtn.className = "btn-next";
+  nextBtn.onclick = nextQuestion;
+  quizDiv.appendChild(nextBtn);
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  quizDiv.classList.add("hidden");
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <h2>¡Examen final completado! 🎉</h2>
+    <p>Tu puntaje: <strong>${score} / ${questions.length}</strong></p>
+    <p>${score >= 17 ? "Excelente trabajo 💛 Sigue firme en tu fe 🙌" : score >= 12 ? "Buen esfuerzo 🌿 pero puedes mejorar" : "Repasa tus apuntes y vuelve a intentarlo 📖"}</p>
+    <button onclick="restartQuiz()">Reiniciar</button>
+  `;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  resultDiv.classList.add("hidden");
+  quizDiv.classList.remove("hidden");
+  showQuestion();
+}
+
+// Iniciar quiz
+showQuestion();
+</script>
+</body>
+</html>
